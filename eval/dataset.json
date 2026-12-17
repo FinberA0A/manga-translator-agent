@@ -1,0 +1,148 @@
+[
+  {
+    "id": "case_01_honorific_senpai",
+    "category": "honorifics",
+    "description": "保留/自然处理前辈敬称与焦急口语，禁止假名残留",
+    "glossary": {"レン": "莲"},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [500, 80, 740, 360], "source_text": "待ってよ、レン先輩！"}
+    ],
+    "must_contain_any": ["莲", "前辈", "学长"],
+    "must_contain_all": ["莲"],
+    "max_chars": 16
+  },
+  {
+    "id": "case_02_kansai_dialect",
+    "category": "dialect",
+    "description": "关西腔（なんでやねん / 行くで）需自然转为豪爽中文口语而非生硬直译",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [500, 80, 760, 420], "source_text": "なんでやねん！俺も一緒に行くで！"}
+    ],
+    "must_contain_any": ["一起", "我也", "老子", "搞什么", "开什么玩笑"],
+    "must_contain_all": [],
+    "max_chars": 22
+  },
+  {
+    "id": "case_03_ojousama_keigo",
+    "category": "persona",
+    "description": "优雅大小姐敬语（ですわ）体现角色高贵挑衅语气",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [100, 80, 380, 420], "source_text": "ふふっ、ようやく見つけましたわ。"}
+    ],
+    "must_contain_any": ["找到", "终于", "总算"],
+    "must_contain_all": [],
+    "max_chars": 22
+  },
+  {
+    "id": "case_04_glossary_technique",
+    "category": "glossary",
+    "description": "严格遵循术语表中的招式/流派译名（星影流）",
+    "glossary": {"星影流": "星影流"},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [480, 80, 780, 400], "source_text": "ここは星影流の封印があった場所だ…"}
+    ],
+    "must_contain_any": ["封印"],
+    "must_contain_all": ["星影流"],
+    "max_chars": 26
+  },
+  {
+    "id": "case_05_sfx_scene_trap",
+    "category": "sfx",
+    "description": "经典日漫陷阱拟声词：シーン 表示冷场/鸦雀无声，绝不可误译为“场景”！",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "sfx", "bbox": [200, 200, 420, 300], "source_text": "シーン"}
+    ],
+    "must_contain_any": ["鸦雀无声", "静", "寂", "冷场", "沉默"],
+    "must_not_contain": ["场景", "画面"],
+    "must_contain_all": [],
+    "max_chars": 10
+  },
+  {
+    "id": "case_06_sfx_dokidoki",
+    "category": "sfx",
+    "description": "心跳拟声词 ドキドキ 译为地道中文拟声词",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "sfx", "bbox": [120, 200, 350, 300], "source_text": "ドキドキ"}
+    ],
+    "must_contain_any": ["扑通", "心跳", "咚咚"],
+    "must_contain_all": [],
+    "max_chars": 10
+  },
+  {
+    "id": "case_07_sfx_gogogo",
+    "category": "sfx",
+    "description": "威压感经典拟声词 ゴゴゴゴ",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "sfx", "bbox": [120, 200, 420, 310], "source_text": "ゴゴゴゴ"}
+    ],
+    "must_contain_any": ["轰隆", "隆隆", "轰"],
+    "must_contain_all": [],
+    "max_chars": 10
+  },
+  {
+    "id": "case_08_dark_shout_bubble",
+    "category": "emotion",
+    "description": "黑底呐喊气泡 逃がすかァァ！！ 需简短极具爆发力",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "shout", "is_dark_bubble": true, "bbox": [500, 100, 740, 420], "source_text": "逃がすかァァ！！"}
+    ],
+    "must_contain_any": ["逃", "休想", "别想", "跑"],
+    "must_contain_all": [],
+    "max_chars": 14
+  },
+  {
+    "id": "case_09_narration_style",
+    "category": "narration",
+    "description": "矩形旁白框应使用凝练书面叙事体",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "narration", "bbox": [520, 80, 790, 340], "source_text": "その夜、二人の運命は大きく動き出した——"}
+    ],
+    "must_contain_any": ["命运", "夜", "两人", "二人"],
+    "must_contain_all": [],
+    "max_chars": 26
+  },
+  {
+    "id": "case_10_tsundere_tone",
+    "category": "persona",
+    "description": "傲娇女性口语：バカね…一人で行かせるわけないでしょ。",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [480, 100, 760, 420], "source_text": "バカね…一人で行かせるわけないでしょ。"}
+    ],
+    "must_contain_any": ["笨蛋", "傻瓜", "一个人"],
+    "must_contain_all": [],
+    "max_chars": 24
+  },
+  {
+    "id": "case_11_multi_bubble_dialogue",
+    "category": "context",
+    "description": "同页双气泡上下文衔接与术语统一（ミサキ -> 美咲）",
+    "glossary": {"ミサキ": "美咲"},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [500, 80, 780, 400], "source_text": "静かにしろ。気配が近い。"},
+      {"id": "r02", "kind": "dialogue", "bbox": [100, 80, 380, 400], "source_text": "ありがとう、ミサキ。行くぞ！"}
+    ],
+    "must_contain_any": ["美咲"],
+    "must_contain_all": ["美咲"],
+    "max_chars": 24
+  },
+  {
+    "id": "case_12_tight_bubble_space",
+    "category": "space_constraint",
+    "description": "窄小气泡空间预算约束（译文必须凝练不溢出）",
+    "glossary": {},
+    "regions": [
+      {"id": "r01", "kind": "dialogue", "bbox": [500, 80, 610, 270], "source_text": "静かにしろ。気配が近い。"}
+    ],
+    "must_contain_any": ["小声", "安静", "嘘", "别出声", "动静", "气息", "附近"],
+    "must_contain_all": [],
+    "max_chars": 18
+  }
+]

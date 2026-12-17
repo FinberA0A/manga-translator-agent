@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本漫画汉化 Agent Studio &amp; Trace 剖析台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">漫</span>
+      <div>
+        <h1>Manga Translator Agent Studio</h1>
+        <p>三层架构透明日本漫画汉化智能体 · 实时嵌字精修 · Trace 归因与 Eval 看板</p>
+      </div>
+    </div>
+    <div class="status-pills" id="statusPills">
+      <span class="pill">加载配置中...</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="studio">汉化工作台</button>
+    <button class="tab" data-tab="trace">Agent Trace 剖析器</button>
+    <button class="tab" data-tab="eval">量化 Eval &amp; pass^k</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: 汉化工作台 -->
+    <section id="tab-studio" class="panel active">
+      <div class="toolbar card">
+        <div class="toolbar-group">
+          <label>执行范式</label>
+          <select id="modeSelect">
+            <option value="agentic">Agentic ReAct（查术语/拟声词/预算/自主记忆）</option>
+            <option value="workflow">Fast Workflow（单次预注入快速流水线）</option>
+          </select>
+          <label class="checkbox">
+            <input type="checkbox" id="mockCheckbox" /> 离线 Mock 模式（0 费用演示）
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="proofreadCheckbox" checked /> 开启 Evaluator-Optimizer 校对
+          </label>
+        </div>
+        <div class="toolbar-actions">
+          <button id="runDemoBtn" class="btn primary">一键汉化 3 页演示日漫</button>
+          <label class="btn secondary upload-btn">
+            上传漫画图片 / CBZ
+            <input type="file" id="uploadInput" multiple accept=".png,.jpg,.jpeg,.webp,.cbz,.zip" hidden />
+          </label>
+          <select id="jobSelect" class="job-select">
+            <option value="">选择已有汉化任务...</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="loadingBanner" class="loading-banner hidden">
+        正在运行多阶段汉化 Agent（气泡检测 -> OCR -> 智能涂白 -> ReAct 翻译 -> 校对审校 -> 竖排嵌字）...
+      </div>
+
+      <div class="studio-layout">
+        <!-- 左侧：原图 vs 汉化对比画布 -->
+        <div class="viewer-area card">
+          <div class="viewer-header">
+            <div class="page-switcher" id="pageSwitcher"></div>
+            <div class="view-toggles">
+              <button class="chip active" data-view="compare">双栏对比</button>
+              <button class="chip" data-view="translated">仅看汉化成品</button>
+              <button class="chip" data-view="cleaned">仅看涂白底图</button>
+            </div>
+          </div>
+          <div id="imageStage" class="image-stage compare">
+            <div class="empty-state">点击上方「一键汉化 3 页演示日漫」或上传你的日漫生肉即可开始！</div>
+          </div>
+          <div id="pageMetaBar" class="meta-bar"></div>
+        </div>
+
+        <!-- 右侧：逐气泡精修编辑器 -->
+        <aside class="inspector-area card">
+          <h3>气泡精修与实时重嵌字</h3>
+          <p class="hint">修改任意气泡译文、字号或排布方向，点击「重新嵌字」0.2 秒实时刷新右侧成品图。</p>
+          <div id="regionsList" class="regions-list">
+            <div class="empty-state small">暂无气泡数据</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: Agent Trace 剖析器 -->
+    <section id="tab-trace" class="panel">
+      <div class="trace-layout">
+        <aside class="card trace-sidebar">
+          <div class="row-between">
+            <h3>历史 Trace 列表</h3>
+            <button id="refreshTracesBtn" class="btn small">刷新</button>
+          </div>
+          <div id="traceList" class="trace-list"></div>
+        </aside>
+        <div class="card trace-detail">
+          <div id="traceSummary" class="trace-summary">选择左侧一次运行 Trace，查看完整的 LLM / Tool / Guardrail / Proofread 调用链。</div>
+          <div id="traceTimeline" class="trace-timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Eval 看板 -->
+    <section id="tab-eval" class="panel">
+      <div class="card toolbar">
+        <div class="toolbar-group">
+          <label>评测模式</label>
+          <select id="evalMode">
+            <option value="agentic">Agentic ReAct</option>
+            <option value="workflow">Fast Workflow</option>
+          </select>
+          <label>pass^k 的 k 值</label>
+          <input type="number" id="evalK" value="2" min="1" max="5" style="width:64px" />
+          <label class="checkbox">
+            <input type="checkbox" id="evalMock" checked /> 使用离线 Mock 快速评测
+          </label>
+        </div>
+        <button id="runEvalBtn" class="btn primary">运行量化 Eval 基准</button>
+      </div>
+      <div id="evalResult" class="card eval-result">
+        <div class="empty-state">点击「运行量化 Eval 基准」，评估术语一致率、假名零残留、气泡空间约束与 pass^k 一致性。</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

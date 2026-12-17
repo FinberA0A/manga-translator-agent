@@ -1,0 +1,31 @@
+# Local configuration, working state and generated demo assets
+.env
+.env.*
+!.env.example
+workspace/
+demo_manga/
+*.local.md
+/README.md
+LEARNING_GUIDE.md
+*.log
+*.jsonl
+*.cbz
+*.zip
+*.pdf
+
+# Python environments, caches and editors
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
